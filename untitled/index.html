@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gulum — Доставка свежих цветов</title>
+  <!-- Подключим Bootstrap для быстрой стилизации -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Наши стили -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Иконки Bootstrap -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+</head>
+<body>
+<!-- Шапка сайта -->
+<header class="header py-3 shadow-sm">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center">
+      <!-- Логотип и название -->
+      <div class="d-flex align-items-center">
+        <a href="index.html" class="text-decoration-none">
+          <h1 class="h3 mb-0 text-primary fw-bold">Gulum</h1>
+        </a>
+        <span class="ms-3 text-muted">Доставка свежих цветов</span>
+      </div>
+
+      <!-- Навигация -->
+      <nav>
+        <div class="d-flex align-items-center">
+          <!-- Кнопки меняются в зависимости от авторизации -->
+          <a href="index.html" class="btn btn-link text-decoration-none">
+            <i class="bi bi-house-door"></i> Каталог
+          </a>
+          <div id="authButtons">
+            <!-- Сюда динамически подставится кнопка Войти или Профиль -->
+          </div>
+        </div>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<!-- Основной контент -->
+<main class="main-content py-5">
+  <div class="container">
+    <!-- Заголовок и фильтры (появится позже) -->
+    <div class="row mb-4">
+      <div class="col">
+        <h2 class="mb-0">Наши букеты</h2>
+        <p class="text-muted">Выберите идеальный букет для себя или в подарок</p>
+      </div>
+      <div class="col-auto">
+        <!-- Здесь позже добавим фильтры -->
+      </div>
+    </div>
+
+    <!-- Сетка с букетами -->
+    <div id="bouquetsContainer" class="row g-4">
+      <!-- Букеты будут загружены сюда через JavaScript -->
+      <div class="text-center py-5">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Загрузка...</span>
+        </div>
+        <p class="mt-2">Загружаем каталог...</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Подвал сайта -->
+<footer class="footer py-4 bg-light border-top">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-6">
+        <h5>Gulum</h5>
+        <p class="text-muted">Сервис доставки свежих цветов с возможностью подписки на регулярные поставки.</p>
+      </div>
+      <div class="col-md-3">
+        <h6>Навигация</h6>
+        <ul class="list-unstyled">
+          <li><a href="index.html" class="text-decoration-none">Каталог</a></li>
+          <li><a href="#" class="text-decoration-none">О подписке</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3">
+        <h6>Контакты</h6>
+        <p class="text-muted small">support@gulum.kg<br>+996 (XXX) XX-XX-XX</p>
+      </div>
+    </div>
+    <hr>
+    <p class="text-center text-muted small mb-0">© 2024 Gulum. Designed by ...</p>
+  </div>
+</footer>
+
+<!-- Подключаем наши скрипты -->
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/subscription.js"></script>
+<script src="js/modal-fix.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script><!-- Добавь эту строку -->
+<!-- Модальное окно оформления подписки -->
+<div class="modal fade" id="subscriptionModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Оформление подписки</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div id="subscriptionSteps">
+          <!-- Шаг 1: Выбор плана -->
+          <div id="step1" class="subscription-step">
+            <h6><i class="bi bi-1-circle text-primary"></i> Выберите план подписки</h6>
+            <div id="plansContainer" class="row g-3 mt-3">
+              <!-- Планы загрузятся через JS -->
+            </div>
+          </div>
+
+          <!-- Шаг 2: Выбор адреса -->
+          <div id="step2" class="subscription-step d-none">
+            <h6><i class="bi bi-2-circle text-primary"></i> Выберите адрес доставки</h6>
+            <div id="addressesContainer" class="row g-3 mt-3">
+              <!-- Адреса загрузятся через JS -->
+            </div>
+            <button class="btn btn-outline-primary btn-sm mt-3" id="addNewAddressBtn">
+              <i class="bi bi-plus"></i> Добавить новый адрес
+            </button>
+          </div>
+
+          <!-- Шаг 3: Подтверждение -->
+          <div id="step3" class="subscription-step d-none">
+            <h6><i class="bi bi-3-circle text-primary"></i> Подтверждение заказа</h6>
+            <div class="alert alert-info mt-3">
+              <i class="bi bi-info-circle"></i>
+              <strong>Информация о подписке:</strong>
+              <div id="orderSummary" class="mt-2"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="prevStepBtn" disabled>
+          <i class="bi bi-arrow-left"></i> Назад
+        </button>
+        <button type="button" class="btn btn-primary" id="nextStepBtn">
+          Далее <i class="bi bi-arrow-right"></i>
+        </button>
+        <button type="button" class="btn btn-success d-none" id="confirmSubscriptionBtn">
+          <i class="bi bi-check-circle"></i> Оформить подписку
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
