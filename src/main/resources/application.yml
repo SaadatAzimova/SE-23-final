@@ -1,23 +1,63 @@
 spring:
+  # База данных PostgreSQL
   datasource:
     url: jdbc:postgresql://localhost:5432/jwt_security
-    username: username
-    password: password
+    username: postgres
+    password: 123
     driver-class-name: org.postgresql.Driver
+
   jpa:
     hibernate:
-      ddl-auto: create-drop
-    show-sql: false
+      ddl-auto: create-drop  # Измени с create-drop на update
+    show-sql: true      # Включи для дебага
     properties:
       hibernate:
         format_sql: true
-    database: postgresql
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        jdbc:
+          batch_size: 20
     database-platform: org.hibernate.dialect.PostgreSQLDialect
 
+  # ВАЖНО: CORS настройки (добавь это)
+  mvc:
+    cors:
+      allowed-origins: "http://localhost,http://127.0.0.1,file://"
+      allowed-methods: "GET,POST,PUT,DELETE,PATCH,OPTIONS,HEAD"
+      allowed-headers: "*"
+      allow-credentials: true
+      max-age: 3600
+
+  # Если нужен H2 для тестов (опционально)
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: true
+
+# Твои настройки JWT
 application:
   security:
     jwt:
       secret-key: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
-      expiration: 86400000 # a day
+      expiration: 604800000 # 7 days
       refresh-token:
         expiration: 604800000 # 7 days
+
+# Порт сервера
+server:
+  port: 8080
+  servlet:
+    context-path: /
+  error:
+    include-message: always
+    include-binding-errors: always
+
+# Логирование (для дебага)
+logging:
+  level:
+    com.alibou: DEBUG
+    org.springframework.web: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
