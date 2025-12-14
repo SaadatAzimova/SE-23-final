@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вход | Gulum</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+</head>
+<body class="auth-page">
+<div class="auth-container">
+  <!-- Логотип и навигация назад -->
+  <div class="text-center mb-4">
+    <a href="index.html" class="text-decoration-none">
+      <h1 class="h2 text-primary fw-bold">Gulum</h1>
+    </a>
+    <p class="text-muted">Доставка свежих цветов</p>
+  </div>
+
+  <!-- Контейнер для форм -->
+  <div class="auth-card">
+    <!-- Переключатель между входом и регистрацией -->
+    <ul class="nav nav-tabs mb-4" id="authTab" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="login-tab" data-bs-toggle="tab" data-bs-target="#login" type="button">
+          <i class="bi bi-box-arrow-in-right"></i> Вход
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="register-tab" data-bs-toggle="tab" data-bs-target="#register" type="button">
+          <i class="bi bi-person-plus"></i> Регистрация
+        </button>
+      </li>
+    </ul>
+
+    <div class="tab-content" id="authTabContent">
+      <!-- Форма входа -->
+      <div class="tab-pane fade show active" id="login" role="tabpanel">
+        <form id="loginForm">
+          <div class="mb-3">
+            <label for="loginEmail" class="form-label">Email</label>
+            <input type="email" class="form-control" id="loginEmail" required
+                   placeholder="ваш@email.com">
+          </div>
+          <div class="mb-3">
+            <label for="loginPassword" class="form-label">Пароль</label>
+            <input type="password" class="form-control" id="loginPassword" required
+                   placeholder="••••••••">
+          </div>
+          <div class="d-grid mb-3">
+            <button type="submit" class="btn btn-primary">
+              <span id="loginSpinner" class="spinner-border spinner-border-sm d-none" role="status"></span>
+              Войти
+            </button>
+          </div>
+          <div id="loginError" class="alert alert-danger d-none"></div>
+        </form>
+      </div>
+
+      <!-- Форма регистрации -->
+      <div class="tab-pane fade" id="register" role="tabpanel">
+        <form id="registerForm">
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="registerFirstname" class="form-label">Имя</label>
+              <input type="text" class="form-control" id="registerFirstname" required
+                     placeholder="Иван">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="registerLastname" class="form-label">Фамилия</label>
+              <input type="text" class="form-control" id="registerLastname" required
+                     placeholder="Иванов">
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="registerEmail" class="form-label">Email</label>
+            <input type="email" class="form-control" id="registerEmail" required
+                   placeholder="ваш@email.com">
+          </div>
+          <div class="mb-3">
+            <label for="registerPassword" class="form-label">Пароль</label>
+            <input type="password" class="form-control" id="registerPassword" required
+                   placeholder="••••••••" minlength="6">
+            <div class="form-text">Минимум 6 символов</div>
+          </div>
+          <div class="mb-3">
+            <label for="registerRole" class="form-label">Я хочу</label>
+            <select class="form-select" id="registerRole" required>
+              <option value="USER" selected>Покупать цветы</option>
+              <option value="ADMIN">Управлять магазином</option>
+            </select>
+          </div>
+          <div class="d-grid mb-3">
+            <button type="submit" class="btn btn-success">
+              <span id="registerSpinner" class="spinner-border spinner-border-sm d-none" role="status"></span>
+              Зарегистрироваться
+            </button>
+          </div>
+          <div id="registerError" class="alert alert-danger d-none"></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Ссылка на главную -->
+    <div class="text-center mt-4">
+      <a href="index.html" class="text-decoration-none">
+        <i class="bi bi-arrow-left"></i> Вернуться в каталог
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Подключаем Bootstrap JS (для табов) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Наши скрипты -->
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>
